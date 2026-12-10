@@ -2,3 +2,6 @@ Django==6.1.4
 djangorestframework==3.18.3
 django-cors-headers==4.9.0
 django-oauth-toolkit==3.4.2
+django-filter==25.2
+hvac==2.4.0
+python-dotenv==1.2.1
