@@ -1,0 +1,30 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" routerLink="/" aria-label="Accueil">
+      <span class="brand__icon" aria-hidden="true">🍳</span>
+      <span class="brand__name">Le Carnet Gourmand</span>
+    </a>
+    <a class="back" routerLink="/">← Retour aux recettes</a>
+  </div>
+</header>
+
+<main class="page">
+  <section class="card" aria-labelledby="login-title">
+    <div class="card__icon" aria-hidden="true">👩‍🍳</div>
+    <p class="card__kicker">Bienvenue en cuisine</p>
+    <h1 id="login-title">Connexion</h1>
+    <p class="card__intro">
+      Connectez-vous pour publier, modifier vos recettes et voter pour vos préférées.
+    </p>
+
+    @if (!this.isAuthenticated()) {
+        <form (ngSubmit)="login()">
+            <button class="button button--full" type="submit">Connexion</button>
+        </form>
+    } @else {
+        <form (ngSubmit)="logout()">
+            <button class="button button--full" type="submit">Se déconnecter</button>
+        </form>
+    }
+  </section>
+</main>
