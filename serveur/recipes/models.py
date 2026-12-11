@@ -1,9 +1,10 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models.functions import Lower
+from django_prometheus.models import ExportModelOperationsMixin
 
 
-class Recipe(models.Model):
+class Recipe(ExportModelOperationsMixin('recipe'), models.Model):
     recipe_title = models.CharField(max_length=255)
     url = models.URLField(max_length=500, blank=True)
     record_health = models.CharField(max_length=50, blank=True)

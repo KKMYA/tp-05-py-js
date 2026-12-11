@@ -5,4 +5,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('o/', include('oauth2_provider.urls', namespace='oauth2_provider')),
     path('api/', include('recipes.urls')),
+    path('', include('django_prometheus.urls')),
 ]
